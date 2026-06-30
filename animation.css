@@ -1,0 +1,116 @@
+/* ==========================================================================
+   SP SOLUTIONS - PREMIUM BUSINESS PORTAL
+   Hardware-Accelerated Animation & Micro-Interaction Module (CSS3)
+   Author: Senior Software Architect / Frontend Engineer
+   ========================================================================== */
+
+/* ==========================================================================
+   01. SYSTEM CORE KEYFRAME MATRIX
+   ========================================================================== */
+
+/* Smooth Slide-In with Fade-Up for Hero and Entry Content Cards */
+@keyframes structuralFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Micro-Pulse for Call-To-Action Highlights and the WhatsApp Widget */
+@keyframes widgetSoftPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+/* Subtle Shimmer Effect for Premium Cards on Initial Load Page Views */
+@keyframes premiumShimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ==========================================================================
+   02. UTILITY ANIMATION TRIGGER CLASSES
+   ========================================================================== */
+
+.animated-fade-in-up {
+    animation: structuralFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+}
+
+/* Base WhatsApp Widget Pulse Assignment Override */
+.whatsapp-widget {
+    animation: widgetSoftPulse 2s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   03. MICRO-INTERACTION HOVER MECHANICS (UI ASSETS)
+   ========================================================================== */
+
+/* Interactive Navigation Underline Sweep Effect */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20px; /* Align to the inner boundaries of the link padding */
+    width: calc(100% - 40px);
+    height: 2px;
+    background-color: var(--clr-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item:hover .nav-link::after,
+.nav-item.active .nav-link::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Interactive Card Scale & Elevation Matrix Transformation */
+.premium-card {
+    will-change: transform, box-shadow, border-color;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card .card-icon-wrapper i {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover .card-icon-wrapper i {
+    transform: scale(1.12);
+}
+
+/* Form Input Control Accent Edge Transitions */
+.form-control {
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Smooth Interactive Arrow Movement for "View Details" Call-To-Actions */
+.view-all-btn i {
+    transition: transform 0.3s ease;
+}
+
+.view-all-btn:hover i {
+    transform: translateX(6px);
+}

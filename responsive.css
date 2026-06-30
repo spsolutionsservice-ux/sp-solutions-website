@@ -1,0 +1,209 @@
+/* ==========================================================================
+   SP SOLUTIONS - PREMIUM BUSINESS PORTAL
+   Fluid Responsive Architecture Module (CSS3 Media Queries)
+   Author: Senior Software Architect / Frontend Engineer
+   ========================================================================== */
+
+/* ==========================================================================
+   01. LAPTOP & SMALL DESKTOP BREAKPOINT (Max-Width: 1024px)
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+    :root {
+        --max-width: 960px;
+    }
+
+    .container {
+        padding: 0 30px;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .nav-link {
+        padding: 0 12px;
+        font-size: 14px;
+    }
+}
+
+/* ==========================================================================
+   02. TABLET OR LANDSCAPE MOBILE BREAKPOINT (Max-Width: 768px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    /* Transform Top Utility Bar Layout */
+    .top-info-bar .container {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .top-contacts {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    /* Transform Main Header into Mobile Layout Mode */
+    .mobile-toggle {
+        display: flex;
+        z-index: 1001;
+    }
+
+    /* Hamburger Animation to 'X' */
+    .mobile-toggle.toggle-open span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .mobile-toggle.toggle-open span:nth-child(2) {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    .mobile-toggle.toggle-open span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Mobile Drawer Slide Navigation System */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background-color: var(--clr-secondary);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+        padding: 100px 40px 40px 40px;
+        transition: var(--transition-smooth);
+        overflow-y: auto;
+    }
+
+    .nav-menu.mobile-active {
+        right: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .nav-item {
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-link {
+        padding: 15px 0;
+        width: 100%;
+        font-size: 16px;
+        border-bottom: 1px solid var(--clr-border);
+        justify-content: space-between;
+    }
+
+    /* Unfold Mobile Dropdowns Inline */
+    .dropdown-menu {
+        position: relative;
+        top: 0;
+        box-shadow: none;
+        border: none;
+        border-left: 2px solid var(--clr-primary);
+        border-radius: 0;
+        width: 100%;
+        min-width: 100%;
+        padding: 5px 0 5px 15px;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        display: none; /* Controlled via Class Toggle Toggle if desired */
+        pointer-events: auto;
+    }
+
+    .nav-item:hover .dropdown-menu {
+        display: block;
+    }
+
+    /* Re-align Hero Section Grids */
+    .hero-framework .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content-wrapper {
+        order: 2;
+    }
+
+    .hero-media-wrapper {
+        order: 1;
+        max-width: 80%;
+        margin: 0 auto;
+    }
+
+    .hero-action-buttons {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   03. PORTRAIT MOBILE BREAKPOINT (Max-Width: 480px)
+   ========================================================================== */
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-action-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-media-wrapper {
+        max-width: 100%;
+    }
+
+    .premium-card {
+        padding: 30px 20px;
+    }
+
+    /* Relocate Floating Overlay Controls Safely for Small Touch Targets */
+    .whatsapp-widget {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+
+    .back-to-top {
+        bottom: 85px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+}

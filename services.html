@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Corporate Services | SP Solutions</title>
+    
+    <style>
+        * { 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important; 
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            overflow-y: scroll !important;
+        }
+
+        body {
+            background-color: #f8fafc;
+            overflow-x: hidden;
+            padding-top: 145px; 
+        }
+
+        .container {
+            width: 96% !important;
+            max-width: 1750px !important;
+            margin: 0 auto !important;
+            padding: 0 20px !important;
+        }
+
+        .header-fixed-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 99999; 
+            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+            background: #ffffff;
+        }
+
+        .top-info-bar {
+            background-color: #0b1a30;
+            color: #fff;
+            padding: 14px 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .top-info-bar .container {
+            display: flex;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .top-info-bar a {
+            color: #ffffff !important;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .local-vector-icon {
+            width: 16px;
+            height: 16px;
+            fill: #0D6EFD;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .main-header {
+            background: #ffffff;
+            padding: 15px 0;
+            width: 100%;
+        }
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-link-block {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+        .logo-img-wrapper {
+            height: 65px;
+            display: flex;
+            align-items: center;
+        }
+        .logo-img-wrapper img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+        .logo-brand-meta {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .logo-brand-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0b1a30;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        .logo-brand-title span {
+            color: #0D6EFD;
+        }
+        .logo-brand-tagline {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #0D6EFD;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 8px 0;
+            transition: color 0.2s ease;
+        }
+        .nav-item.active .nav-link, .nav-link:hover {
+            color: #0D6EFD;
+        }
+
+        .section-padding {
+            padding: 40px 0;
+        }
+        .category-heading {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0b1a30;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .premium-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.015);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0b1a30;
+            margin-bottom: 14px;
+        }
+        .service-desc {
+            color: #4a5568;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-inquire-now {
+            background-color: #0D6EFD;
+            color: white !important;
+            padding: 12px 28px;
+            text-decoration: none !important;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+            text-align: center;
+            align-self: flex-start;
+        }
+
+        .whatsapp-floating-widget {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background-color: #25D366;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+            text-decoration: none;
+            z-index: 99999;
+        }
+        .whatsapp-floating-widget svg {
+            width: 34px;
+            height: 34px;
+            fill: #ffffff;
+        }
+
+        @media (max-width: 1024px) {
+            body { padding-top: 230px; }
+            .main-header .container, .top-info-bar .container { justify-content: center !important; flex-direction: column !important; align-items: center !important; text-align: center; }
+            .top-info-bar .container { flex-direction: row !important; gap: 20px; }
+            .nav-menu ul { justify-content: center !important; }
+            .services-grid { grid-template-columns: 1fr !important; }
+            .btn-inquire-now { align-self: stretch !important; }
+        }
+        @media (max-width: 640px) { body { padding-top: 250px; } .top-info-bar .container { flex-direction: column !important; gap: 10px; } }
+    </style>
+</head>
+<body>
+
+    <div class="header-fixed-wrapper">
+        <div class="top-info-bar">
+            <div class="container">
+                <a href="mailto:spsolutions.service@gmail.com">
+                    <svg class="local-vector-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    spsolutions.service@gmail.com
+                </a>
+                <a href="tel:+918249669868">
+                    <svg class="local-vector-icon" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    +91 82496 69868
+                </a>
+            </div>
+        </div>
+
+        <header class="main-header">
+            <div class="container">
+                <a href="index.html" class="logo-link-block">
+                    <div class="logo-img-wrapper">
+                        <img src="image/Logo.png.jpg.png" alt="SP Solutions Logo">
+                    </div>
+                    <div class="logo-brand-meta">
+                        <div class="logo-brand-title">SP <span>Solutions</span></div>
+                        <div class="logo-brand-tagline">Let's grow together</div>
+                    </div>
+                </a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="products.html" class="nav-link">Products</a></li>
+                        <li class="nav-item active"><a href="services.html" class="nav-link">Services</a></li>
+                        <li><a href="recruitment.html" class="nav-link">Recruitment</a></li>
+                        <li><a href="resources.html" class="nav-link">Resources</a></li>
+                        <li><a href="about.html" class="nav-link">About Us</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        
+        <section class="section-padding">
+            <h2 class="category-heading">
+                <svg style="width:22px; height:22px; fill:#0D6EFD; vertical-align:middle; margin-right:8px;" viewBox="0 0 24 24"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+                Fiscal Architecture & Financial Services
+            </h2>
+            <div class="services-grid">
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">Accounting Services</h3>
+                        <p class="service-desc">Institutional bookkeeping supervision, day-to-day dynamic journal configurations, and system ledger reconciliations customized for your operation.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20Accounting%20Services" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">Bookkeeping</h3>
+                        <p class="service-desc">Accurate digital maintenance of bank books, cash accounts, purchases/sales documentation, and meticulous asset registry management routines.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20Bookkeeping%20Services" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">Financial Statements</h3>
+                        <p class="service-desc">Structured development of official Balance Sheets, Profit & Loss accounts, and detailed fiscal analysis parameters for board and bank evaluations.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20Financial%20Statements%20Analysis" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <h2 class="category-heading">
+                <svg style="width:22px; height:22px; fill:#0D6EFD; vertical-align:middle; margin-right:8px;" viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-3c3.95-.7 7-4.14 7-8.29V3c0-.55-.45-1-1-1h-10zm2.5 14.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-4c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                Statutory Taxation Compliance
+            </h2>
+            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">GST Registration</h3>
+                        <p class="service-desc">Secure structural setup for your official GSTIN identification number without filing data discrepancies.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20GST%20Registration" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">GST Return Filing</h3>
+                        <p class="service-desc">Monthly/Quarterly compliance execution across GSTR-1, GSTR-3B, and annual input tax credit matching matrices.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20GST%20Return%20Filing" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">Income Tax Return</h3>
+                        <p class="service-desc">Meticulous optimization and filing profiles across corporate, partnership firms, and individual ITR structures.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20Income%20Tax%20Return%20Filing" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">TDS Return</h3>
+                        <p class="service-desc">Quarterly deduction computations under legal criteria, salary/non-salary configurations, and Form 16 issuance frameworks.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20TDS%20Return%20Filing" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <h2 class="category-heading">
+                <svg style="width:22px; height:22px; fill:#0D6EFD; vertical-align:middle; margin-right:8px;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Corporate Registry & Licensing Setup
+            </h2>
+            <div class="services-grid">
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">MSME Registration</h3>
+                        <p class="service-desc">Secure Udyam registration certificates to leverage government priority sector banking privileges and prompt payment laws.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20MSME%20Registration" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">Trade & FSSAI Licenses</h3>
+                        <p class="service-desc">Municipal commercial permissions and mandatory food safety authority registrations optimized for complete business legitimacy.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20Trade%20and%20FSSAI%20Licenses" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+                <div class="premium-card">
+                    <div>
+                        <h3 class="service-title">PF, ESI & Payroll Services</h3>
+                        <p class="service-desc">Meticulous structural configuration for employee provident funds, health insurances, salary calculations, and compliance tracking loops.</p>
+                    </div>
+                    <a href="https://wa.me/917873969868?text=Hello,%20I%20am%20interested%20in%20PF,%20ESI%20and%20Payroll%20Services" class="btn-inquire-now" target="_blank">Get Inquire Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="https://wa.me/917873969868" class="whatsapp-floating-widget" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </a>
+
+</body>
+</html>
